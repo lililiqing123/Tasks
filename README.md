@@ -16,6 +16,14 @@
 - [Git提交练习](第二阶段/hello.md)
 - [问题解决](第二阶段/问题解决.md)
 
+  ## 第三阶段
+  - [学习的笔记](第三阶段)
+- [网页文件](docs)
 
-## 复刻的旧网站
+  ## 第四阶段
+  - [网页文件](docs/geek-fukejiuzhangzhan)
+  - [笔记](第四阶段/制作过程学习笔记.md)
+    
+
+## 复刻的旧网站链接
 - https://lililiqing123.github.io/Tasks/geek-fukejiuwangzhan/
