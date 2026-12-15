@@ -1,0 +1,376 @@
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;          
+}
+
+html {
+  scroll-behavior: smooth;         /* 点锚点链接时平滑滚动 */
+}
+
+body {
+  font-family: "Microsoft YaHei", Arial, sans-serif;
+  background: #fcf7ec;             /* 这里是页面的背景色 */
+  color: #222;
+  line-height: 1.7;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- 导航外边的大框，参数都是找ai调的，自己写太难了 ---------- */
+.nav {
+  position: fixed;                
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  background: #f2a03d;            
+  display: flex;                   
+  align-items: center;             
+  justify-content: space-around;   
+  z-index: 10;                     
+}
+
+/* 把导航项每一项都做成独立色块了 */
+.nav-item {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 17px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* 鼠标放上去的时候给的五个选项的效果，处于hover状态*/
+.nav-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+}
+
+/* 都换成橙色了 */
+.c1 { background: #b45309; }
+.c2 { background: #b45309; }
+.c3 { background: #b45309; }
+.c4 { background: #b45309; }
+.c5 { background: #b45309; }
+
+/* 下拉框：鼠标悬停时滑出来，里面放二维码图片 */
+.nav-drop {
+  position: relative;              /* 给 .tupian 当定位参照 */
+}
+
+.tupian {
+  position: absolute;
+  top: 100%;                       /* 贴在色块正下方 */
+  left: 0;
+  width: 180px;                    /* 用宽度限制图片大小 */
+  padding: 8px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  visibility: hidden;    /* 这时候要调成不可见，等上级区块处于hevor状态时调味可见，
+  就能实现鼠标移上去图片出现的效果 */
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  z-index: 20;
+}
+
+/*nav-drop 被悬停时，把里面的二维码图片显示出来 */
+.nav-drop:hover .tupian {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* 二维码图片：撑满小框，高度按比例 */
+.erweima {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* ---------- 首屏 ---------- */
+.hero {
+  height: 720px;
+  margin-top: 64px;                /* 让开固定导航的高度 */
+  background: url(images/background_Homepage.png) center top / cover no-repeat;
+  padding-top: 90px;               /* 把 logo 从顶部往下推一点 */
+}
+
+.hero-logo {
+  width: 460px;
+  margin: 0 auto;                  /* 水平居中 */
+}
+
+/* ---------- 通用区块 ---------- */
+.section {
+  width: 1100px;
+  margin: 0 auto;                  /* 居中 */
+  padding: 70px 0;
+  scroll-margin-top: 64px;         /* 跳到本区块时，顶部留出导航的高度 */
+}
+
+.section h2 {
+  margin-bottom: 40px;
+  text-align: center;
+  font-size: 38px;
+  color: #24356b;
+}
+
+/* ---------- 介绍卡片 ---------- */
+.card {
+  display: flex;                   /* 文字和图片左右排 */
+  align-items: center;
+  gap: 40px;                       /* 文字和图片之间的间距 */
+  margin-bottom: 30px;
+  padding: 30px 40px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+}
+
+.card.reverse {
+  flex-direction: row-reverse;     /* 图在左、文字在右：只改这一行 */
+}
+
+.text {
+  flex: 1;                         /* 文字部分占满剩余宽度 */
+}
+
+.text h3 {
+  margin-bottom: 10px;
+  font-size: 26px;
+}
+
+.quote {
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.quote.blue   { color: #3e7bd6; }
+.quote.pink   { color: #e86d9c; }
+.quote.teal   { color: #1fb3a6; }
+.quote.orange { color: #ef8a78; }
+
+.text p {
+  margin-bottom: 8px;
+  font-size: 15px;
+  color: #444;
+}
+
+.card img {
+  width: 300px;
+  height: 280px;
+  object-fit: contain;             /* 图片完整显示，不变形 */
+}
+
+/* ---------- About Us ---------- */
+.about-wrap {
+  display: flex;
+  gap: 30px;
+  padding: 40px 50px;
+  background: #faf2df;
+  border: 3px solid #222;
+  border-radius: 28px;
+}
+
+.about-item {
+  flex: 1;                         /* 三张卡等宽 */
+  padding: 20px;
+  background: #fff;
+  border: 3px solid #6b2e8f;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.about-item img {
+  width: 70px;
+  height: 80px;
+  object-fit: contain;
+  margin: 0 auto 10px;
+}
+
+.about-item h3 {
+  margin-bottom: 10px;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: #333;
+}
+
+.about-item p {
+  font-size: 14px;
+  text-align: left;
+  color: #444;
+}
+
+/* ---------- Contact Us ---------- */
+.contact-box {
+  padding: 40px 50px;
+  border: 4px solid #2e8b6e;       /* 绿色边框 */
+  border-radius: 24px;
+}
+
+.contact-box h2 {
+  margin-bottom: 24px;
+  font-size: 36px;
+  color: #444;
+}
+
+.contact-box ul {
+  margin: 0 0 18px 22px;
+}
+
+.contact-box li {
+  font-size: 16px;
+}
+
+.ps {
+  margin-bottom: 26px;
+  font-size: 14px;
+  color: #666;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;         /* 按钮居中排 */
+  gap: 18px;
+}
+
+.btn {
+  padding: 10px 28px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn.green { background: #2e9e6e; }
+.btn.dark  { background: #1f2937; }
+
+.btn:hover { opacity: 0.9; }
+
+/* ---------- 问答 ---------- */
+.qa-box {
+  padding: 50px 60px;
+  background: #8cc5f0;             /* 蓝色卡片 */
+  border-radius: 24px;
+}
+
+.qa-box h2 {
+  color: #111;
+}
+
+.qa-item {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.qa-q {
+  display: block;
+  width: 100%;
+  padding: 14px 0;
+  border: none;
+  background: none;
+  text-align: left;
+  font-family: inherit;
+  font-size: 17px;
+  color: #111;
+  cursor: pointer;                 /* 鼠标变手型，提示可点 */
+}
+
+.qa-q:hover {
+  color: #0b3f66;
+}
+
+.qa-a {
+  display: none;                   /* 默认收起 */
+  padding: 0 0 16px 20px;
+  font-size: 15px;
+  color: #14304a;
+}
+
+.qa-a.show {
+  display: block;                  /* 加上 show 就显示（main.js 负责加/删） */
+}
+
+/* ---------- 页脚 ---------- */
+.footer {
+  margin-top: 60px;
+  padding: 22px 0 26px;
+  background: #eee;
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+}
+
+/* =========================================================
+   鼠标悬停动效（新增）
+   原理都一样：元素平时 transition 等待，:hover 时改一两个属性
+   ========================================================= */
+
+/* 介绍卡片：上浮 + 阴影，图片轻微放大 */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.12);
+}
+
+.card img {
+  transition: transform 0.35s ease;
+}
+
+.card:hover img {
+  transform: scale(1.04);
+}
+
+/* About 三张小卡：上浮 + 紫色阴影 */
+.about-item {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(107, 46, 143, 0.2);
+}
+
+/* 按钮：上浮一点 */
+.btn {
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+/* 问答问题：颜色变深 + 向右缩进一点 */
+.qa-q {
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.qa-q:hover {
+  color: #0b3f66;
+  padding-left: 6px;
+}
+
+/* 首屏 logo：轻微放大 */
+.hero-logo {
+  transition: transform 0.4s ease;
+}
+
+.hero-logo:hover {
+  transform: scale(1.03);
+}
